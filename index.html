@@ -10,11 +10,10 @@
 <meta property="og:image:type" content="image/jpeg">
 <meta name="twitter:card" content="summary_large_image">
 
-  
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Julia · Mis 15</title>
-<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora:wght@500;600&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#fff1f7;--card:#ffd3e5;--ink:#4a2a3a;--muted:#7a5468;--accent:#e0558f;--soft:#ffe6f0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#3a1c2f;--card:#5c2d49;--ink:#ffeaf3;--muted:#efc4d7;--accent:#ff8fbd;--soft:#4a2439}}
@@ -22,14 +21,63 @@
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Poppins,system-ui,sans-serif;text-align:center}
-.top{width:100%;max-width:480px;margin:0 auto;aspect-ratio:4/5;max-height:75vh;background:var(--card);display:flex;align-items:center;justify-content:center;color:var(--muted);overflow:hidden;border-radius:0 0 32px 32px}
-.top img{width:100%;height:100%;object-fit:cover}
-.hero{padding:28px 20px 16px}
-.hero h1{font-family:Lora,Georgia,serif;font-weight:600;font-size:min(26vw,112px);line-height:1;margin:0;color:var(--accent)}
-.hero p{font-family:Lora,Georgia,serif;font-size:22px;margin:8px 0 18px}
+
+.top{
+  position:relative;
+  width:100%;
+  max-width:480px;
+  margin:0 auto;
+  aspect-ratio:4/5;
+  max-height:75vh;
+  background:var(--card);
+  overflow:hidden;
+  border-radius:0 0 32px 32px;
+}
+.top img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+.top::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(to top, rgba(25,10,18,0.78) 0%, rgba(25,10,18,0.25) 38%, transparent 65%);
+  pointer-events:none;
+}
+.hero-overlay{
+  position:absolute;
+  bottom:2px;
+  left:0;
+  right:0;
+  z-index:2;
+  padding:0 20px;
+  color:#fff;
+ 
+  text-shadow:0 2px 12px rgba(0,0,0,0.45);
+}
+.hero-overlay h1{
+  font-family:'Great Vibes', cursive;
+  font-weight:400;
+  font-size:min(24vw,104px);
+  line-height:0.95;
+  margin:0;
+  color:#fff;
+}
+.hero-overlay p{
+  font-family:Lora,Georgia,serif;
+  font-size:20px;
+  letter-spacing:0.5px;
+  margin:14px 0 0;
+  color:#fff;
+}
+
+.cd-wrap{padding:22px 20px 10px}
 .cd{display:flex;justify-content:center;gap:10px}
-.cd div{background:var(--card);border-radius:14px;padding:10px 12px;min-width:62px}
+.cd div{background:var(--card);border-radius:14px;padding:10px 12px;min-width:64px}
 .cd b{display:block;font-size:22px;color:var(--accent)}.cd span{font-size:11px;color:var(--muted)}
+
 section{padding:12px 20px}
 .card{background:var(--card);border-radius:22px;padding:22px;max-width:420px;margin:0 auto}
 .ic{font-size:34px}
@@ -38,9 +86,7 @@ h2{font-family:Lora,Georgia,serif;font-weight:600;margin:6px 0;font-size:24px}
 .btn{display:inline-block;margin-top:14px;padding:12px 22px;border-radius:999px;background:var(--accent);color:#fff;text-decoration:none;font:inherit;font-weight:500;border:0;cursor:pointer}
 .btn.alt{background:transparent;color:var(--accent);border:2px solid var(--accent)}
 .sg{display:flex;gap:8px;margin-top:14px}.sg input{flex:1;min-width:0;padding:12px 14px;border-radius:999px;border:0;background:var(--soft);color:var(--ink);font:inherit}.sg .btn{margin:0}
-.car{position:relative;max-width:320px;aspect-ratio:4/5;margin:14px auto 0;border-radius:24px;overflow:hidden;background:var(--soft)}
-.car div{position:absolute;inset:0;opacity:0;transition:opacity .8s;display:flex;align-items:center;justify-content:center;color:var(--muted)}
-.car div.on{opacity:1}.car img{width:100%;height:100%;object-fit:cover}
+
 dialog{border:0;border-radius:22px;padding:22px;max-width:380px;width:90%;background:var(--bg);color:var(--ink);text-align:left}
 dialog::backdrop{background:rgba(60,20,40,.55)}
 dialog h2{text-align:center}dialog h3{margin:14px 0 4px;color:var(--accent);font-size:16px}
@@ -61,6 +107,7 @@ footer{padding:30px 20px 48px;color:var(--muted);font-size:14px}
   overflow: hidden;
   border-radius: 12px;
   position: relative;
+  background: var(--soft);
 }
 
 .car > div {
@@ -123,24 +170,25 @@ footer{padding:30px 20px 48px;color:var(--muted);font-size:14px}
 .car-dots span.on {
   background: #333;
 }
-
-
 </style>
 </head>
 <body>
-<!-- FOTO PRINCIPAL: reemplazá el texto por <img src="..."> -->
-<div class="top"><img src="./img/DSC_0059 R.jpg"></div>
 
-<header class="hero">
-  <h1>Julia</h1>
-  <p>Te invito a mis 15 </p>
+<div class="top">
+  <img src="./img/DSC_0059 R.jpg" alt="Julia">
+  <div class="hero-overlay">
+    <h1>Julia</h1>
+    <p>Te invito a mis 15</p>
+  </div>
+</div>
+
+<section class="cd-wrap">
   <div class="cd" id="cd"></div>
-</header>
+</section>
 
 <section><div class="card"><div class="ic">🗓️</div><p><strong>Sábado 30 de enero</strong></p>
 <p><strong>21:00 a 02:00 h</strong></p>
 </div></section>
-
 
 <section><div class="card">
   <div class="ic">🚌</div>
@@ -149,7 +197,6 @@ footer{padding:30px 20px 48px;color:var(--muted);font-size:14px}
   <p><strong>Retorno:</strong></p><p>2:40 hs Plaza Cuba</p>
   <p><strong>Por favor, ser puntuales</strong></p>
 </div></section>
-
 
 <section><div class="card">
   <div class="ic">📍</div><h2>Lugar</h2>
@@ -160,36 +207,30 @@ footer{padding:30px 20px 48px;color:var(--muted);font-size:14px}
 <section><div class="card">
   <div class="ic">👗</div><h2>Dress code</h2>
   <p><strong>Semiformal</strong></p>
-  
 </div></section>
-
 
 <section><div class="card">
   <div class="ic">🌊</div><h2>Piscina</h2>
-  <p>El salon cuenta con piscina, no olvides traer chancletas, toalla y ropa para cambiarte para poder aprovecharla! </p>
-<p>🩴 🩳 👙</p>
+  <p>El salón cuenta con piscina, no olvides traer chancletas, toalla y ropa para cambiarte para poder aprovecharla!</p>
+  <p>🩴 🩳 👙</p>
 </div></section>
-
-
 
 <section>
   <div class="card">
     <div class="ic">🎶</div>
     <h2>Playlist</h2>
     <p>Sugerí las canciones que no pueden faltar!</p>
-    <a href="https://tally.so/r/7XW7Ra" target="_blank" class="btn" style="display:inline-block; text-decoration:none;">
+    <a href="https://tally.so/r/7XW7Ra" target="_blank" rel="noopener" class="btn">
       Sugerir una canción 🎵
     </a>
   </div>
 </section>
-
 
 <section><div class="card">
   <div class="ic">💌</div><h2>Confirmá tu asistencia</h2>
   <p>Avisame por WhatsApp antes de la fecha</p>
   <a class="btn" href="https://wa.me/59891897987?text=¡Hola!%20Confirmo%20mi%20asistencia%20a%20los%2015%20de%20Julia" target="_blank" rel="noopener">Confirmar</a>
 </div></section>
-
 
 <section>
   <div class="ic">📸</div>
@@ -199,19 +240,19 @@ footer{padding:30px 20px 48px;color:var(--muted);font-size:14px}
     <button class="car-btn prev" onclick="moverCarrusel(-1)">❮</button>
 
     <div class="car" id="car">
-      <div class="on"><img src="./img/WhatsApp Image 2026-12-07 at 15.10.07.jpeg"></div>
-      <div><img src="./img/WhatsApp Image 2026-12-07 at 15.10.08 (1).jpeg"></div>
-      <div><img src="./img/DSC_0060 R.jpg"></div>
-      <div><img src="./img/WhatsApp Image 2026-12-07 at 15.10.08 (2).jpeg"></div>
-      <div><img src="./img/WhatsApp Image 2026-12-07 at 15.10.08.jpeg"></div>
-      <div><img src="./img/DSC_0087 R.jpg"></div>
-      <div><img src="./img/WhatsApp Image 2026-12-07 at 15.12.01.jpeg"></div>
-      <div><img src="./img/WhatsApp Image 2026-12-07 at 15.12.01 (4).jpeg"></div>
-      <div><img src="./img/WhatsApp Image 2026-12-07 at 15.12.01 (3).jpeg"></div>
-      <div><img src="./img/DSC_0066 R.jpg"></div>
-      <div><img src="./img/WhatsApp Image 2026-12-07 at 15.12.01 (1).jpeg"></div>
-      <div><img src="./img/WhatsApp Image 2026-12-07 at 15.12.01 (2).jpeg"></div>
-      <div><img src="./img/DSC_0068 R.jpg"></div>
+      <div class="on"><img src="./img/WhatsApp Image 2026-12-07 at 15.10.07.jpeg" alt="Foto 1"></div>
+      <div><img src="./img/WhatsApp Image 2026-12-07 at 15.10.08 (1).jpeg" alt="Foto 2"></div>
+      <div><img src="./img/DSC_0060 R.jpg" alt="Foto 3"></div>
+      <div><img src="./img/WhatsApp Image 2026-12-07 at 15.10.08 (2).jpeg" alt="Foto 4"></div>
+      <div><img src="./img/WhatsApp Image 2026-12-07 at 15.10.08.jpeg" alt="Foto 5"></div>
+      <div><img src="./img/DSC_0087 R.jpg" alt="Foto 6"></div>
+      <div><img src="./img/WhatsApp Image 2026-12-07 at 15.12.01.jpeg" alt="Foto 7"></div>
+      <div><img src="./img/WhatsApp Image 2026-12-07 at 15.12.01 (4).jpeg" alt="Foto 8"></div>
+      <div><img src="./img/WhatsApp Image 2026-12-07 at 15.12.01 (3).jpeg" alt="Foto 9"></div>
+      <div><img src="./img/DSC_0066 R.jpg" alt="Foto 10"></div>
+      <div><img src="./img/WhatsApp Image 2026-12-07 at 15.12.01 (1).jpeg" alt="Foto 11"></div>
+      <div><img src="./img/WhatsApp Image 2026-12-07 at 15.12.01 (2).jpeg" alt="Foto 12"></div>
+      <div><img src="./img/DSC_0068 R.jpg" alt="Foto 13"></div>
     </div>
 
     <button class="car-btn next" onclick="moverCarrusel(1)">❯</button>
@@ -220,15 +261,11 @@ footer{padding:30px 20px 48px;color:var(--muted);font-size:14px}
   <div class="car-dots" id="carDots"></div>
 </section>
 
-
-
 <footer> ¡Vení, no faltes! </footer>
 
 <dialog id="dlg">
   <h2>Ideas semiformal 👗</h2>
-  
 </dialog>
-
 
 <script>
 (function() {
@@ -278,14 +315,11 @@ footer{padding:30px 20px 48px;color:var(--muted);font-size:14px}
     }
 
     if (fotos.length > 0) {
-
-      // Crear indicadores
       if (puntos) {
         puntos.innerHTML = '';
 
         fotos.forEach(function(foto, i) {
           var punto = document.createElement('span');
-
           if (i === 0) punto.classList.add('on');
 
           punto.onclick = function() {
@@ -297,13 +331,11 @@ footer{padding:30px 20px 48px;color:var(--muted);font-size:14px}
         });
       }
 
-      // Navegación
       window.moverCarrusel = function(direccion) {
         mostrar(indice + direccion);
         reiniciar();
       };
 
-      // Avance automático
       function iniciar() {
         intervalo = setInterval(function() {
           mostrar(indice + 1);
@@ -319,24 +351,31 @@ footer{padding:30px 20px 48px;color:var(--muted);font-size:14px}
     }
   }
 
-  // CONTADOR
+  // CONTADOR EN TIEMPO REAL
   var el = document.getElementById('cd');
 
   if (el) {
-    var t = new Date(new Date().getFullYear(), 0, 30, 20, 0, 0);
+    var ahora = new Date();
+    var t = new Date(ahora.getFullYear(), 0, 30, 21, 0, 0);
 
-    if (t < new Date()) {
+    if (t <= ahora) {
       t.setFullYear(t.getFullYear() + 1);
     }
 
     function tick() {
-      var n = Math.max(0, t - new Date());
-      var q = Math.floor(n / 1000);
+      var diff = Math.max(0, t - new Date());
+      var totalSeg = Math.floor(diff / 1000);
+
+      var dias = Math.floor(totalSeg / 86400);
+      var horas = Math.floor((totalSeg % 86400) / 3600);
+      var min = Math.floor((totalSeg % 3600) / 60);
+      var seg = totalSeg % 60;
 
       var v = [
-        [Math.floor(q / 86400), 'días'],
-        [Math.floor(q % 86400 / 3600), 'horas'],
-        [Math.floor(q % 3600 / 60), 'min']
+        [dias, 'días'],
+        [horas < 10 ? '0' + horas : horas, 'horas'],
+        [min < 10 ? '0' + min : min, 'min'],
+        [seg < 10 ? '0' + seg : seg, 'seg']
       ];
 
       el.innerHTML = v.map(function(x) {
@@ -345,7 +384,7 @@ footer{padding:30px 20px 48px;color:var(--muted);font-size:14px}
     }
 
     tick();
-    setInterval(tick, 30000);
+    setInterval(tick, 1000);
   }
 
 })();
