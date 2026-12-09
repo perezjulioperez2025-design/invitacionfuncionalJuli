@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Julia · Mis 15</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff1f7;--card:#ffd3e5;--ink:#4a2a3a;--muted:#7a5468;--accent:#e0558f;--soft:#ffe6f0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#3a1c2f;--card:#5c2d49;--ink:#ffeaf3;--muted:#efc4d7;--accent:#ff8fbd;--soft:#4a2439}}
+:root[data-theme="dark"]{--bg:#3a1c2f;--card:#5c2d49;--ink:#ffeaf3;--muted:#efc4d7;--accent:#ff8fbd;--soft:#4a2439}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Poppins,system-ui,sans-serif;text-align:center}
+.top{width:100%;max-width:480px;margin:0 auto;aspect-ratio:4/5;max-height:75vh;background:var(--card);display:flex;align-items:center;justify-content:center;color:var(--muted);overflow:hidden;border-radius:0 0 32px 32px}
+.top img{width:100%;height:100%;object-fit:cover}
+.hero{padding:28px 20px 16px}
+.hero h1{font-family:Lora,Georgia,serif;font-weight:600;font-size:min(26vw,112px);line-height:1;margin:0;color:var(--accent)}
+.hero p{font-family:Lora,Georgia,serif;font-size:22px;margin:8px 0 18px}
+.cd{display:flex;justify-content:center;gap:10px}
+.cd div{background:var(--card);border-radius:14px;padding:10px 12px;min-width:62px}
+.cd b{display:block;font-size:22px;color:var(--accent)}.cd span{font-size:11px;color:var(--muted)}
+section{padding:12px 20px}
+.card{background:var(--card);border-radius:22px;padding:22px;max-width:420px;margin:0 auto}
+.ic{font-size:34px}
+h2{font-family:Lora,Georgia,serif;font-weight:600;margin:6px 0;font-size:24px}
+.card p{margin:4px 0;color:var(--muted)}.card strong{color:var(--ink)}
+.btn{display:inline-block;margin-top:14px;padding:12px 22px;border-radius:999px;background:var(--accent);color:#fff;text-decoration:none;font:inherit;font-weight:500;border:0;cursor:pointer}
+.btn.alt{background:transparent;color:var(--accent);border:2px solid var(--accent)}
+.sg{display:flex;gap:8px;margin-top:14px}.sg input{flex:1;min-width:0;padding:12px 14px;border-radius:999px;border:0;background:var(--soft);color:var(--ink);font:inherit}.sg .btn{margin:0}
+.car{position:relative;max-width:320px;aspect-ratio:4/5;margin:14px auto 0;border-radius:24px;overflow:hidden;background:var(--soft)}
+.car div{position:absolute;inset:0;opacity:0;transition:opacity .8s;display:flex;align-items:center;justify-content:center;color:var(--muted)}
+.car div.on{opacity:1}.car img{width:100%;height:100%;object-fit:cover}
+dialog{border:0;border-radius:22px;padding:22px;max-width:380px;width:90%;background:var(--bg);color:var(--ink);text-align:left}
+dialog::backdrop{background:rgba(60,20,40,.55)}
+dialog h2{text-align:center}dialog h3{margin:14px 0 4px;color:var(--accent);font-size:16px}
+dialog ul{margin:0;padding-left:18px;color:var(--muted);font-size:14px;line-height:1.6}
+.cl{text-align:center}
+footer{padding:30px 20px 48px;color:var(--muted);font-size:14px}
+
+.carrusel {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  margin: 20px auto;
+}
+
+.car {
+  width: 100%;
+  height: 350px;
+  overflow: hidden;
+  border-radius: 12px;
+  position: relative;
+}
+
+.car > div {
+  display: none;
+  width: 100%;
+  height: 100%;
+}
+
+.car > div.on {
+  display: block;
+}
+
+.car img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  border-radius: 12px;
+}
+
+.car-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  border: none;
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  cursor: pointer;
+  background: rgba(0,0,0,0.5);
+  color: white;
+  font-size: 18px;
+}
+
+.car-btn.prev {
+  left: 10px;
+}
+
+.car-btn.next {
+  right: 10px;
+}
+
+.car-dots {
+  display: flex;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+.car-dots span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #bbb;
+  cursor: pointer;
+}
+
+.car-dots span.on {
+  background: #333;
+}
+
+
+</style>
+</head>
+<body>
+<!-- FOTO PRINCIPAL: reemplazá el texto por <img src="..."> -->
+<div class="top"><img src="./img/DSC_0059 R.jpg"></div>
+
+<header class="hero">
+  <h1>Julia</h1>
+  <p>Te invito a mis 15 </p>
+  <div class="cd" id="cd"></div>
+</header>
+
+<section><div class="card"><div class="ic">🗓️</div><p><strong>Sábado 30 de enero</strong></p>
+<p><strong>21:00 a 02:00 h</strong></p>
+</div></section>
+
+
+<section><div class="card">
+  <div class="ic">🚌</div>
+  <p>Para quien lo necesite dispondremos de un bus para ir y volver</p>
+  <p><strong>Salida:</strong></p><p>20:00 hs Plaza Cuba</p>
+  <p><strong>Retorno:</strong></p><p>2:40 hs Plaza Cuba</p>
+  <p><strong>Por favor, ser puntuales</strong></p>
+</div></section>
+
+
+<section><div class="card">
+  <div class="ic">📍</div><h2>Lugar</h2>
+  <p><strong>Salón:</strong></p><p> Lo de Santi · Cerrillos · Canelones</p>
+  <a class="btn" href="https://www.google.com/maps/place/Lo+De+Santi/@-34.6399792,-56.3305179,17z/data=!3m1!4b1!4m6!3m5!1s0x95a1c97f675817ed:0x11c1c73cd66fa38f!8m2!3d-34.6399792!4d-56.3305179!16s%2Fg%2F11trggb9hw?hl=es-HU&entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener">Cómo llegar</a>
+</div></section>
+
+<section><div class="card">
+  <div class="ic">👗</div><h2>Dress code</h2>
+  <p><strong>Semiformal</strong></p>
+  
+</div></section>
+
+
+<section><div class="card">
+  <div class="ic">🌊</div><h2>Piscina</h2>
+  <p>El salon cuenta con piscina, no olvides traer chancletas, toalla y ropa para cambiarte para poder aprovecharla! </p>
+<p>🩴 🩳 👙</p>
+</div></section>
+
+
+
+<section>
+  <div class="card">
+    <div class="ic">🎶</div>
+    <h2>Playlist</h2>
+    <p>Sugerí las canciones que no pueden faltar!</p>
+    <a href="https://tally.so/r/7XW7Ra" target="_blank" class="btn" style="display:inline-block; text-decoration:none;">
+      Sugerir una canción 🎵
+    </a>
+  </div>
+</section>
+
+
+<section><div class="card">
+  <div class="ic">💌</div><h2>Confirmá tu asistencia</h2>
+  <p>Avisame por WhatsApp antes de la fecha</p>
+  <a class="btn" href="https://wa.me/59891897987?text=¡Hola!%20Confirmo%20mi%20asistencia%20a%20los%2015%20de%20Julia" target="_blank" rel="noopener">Confirmar</a>
+</div></section>
+
+
+<section>
+  <div class="ic">📸</div>
+  <h2>Mis momentos</h2>
+
+  <div class="carrusel">
+    <button class="car-btn prev" onclick="moverCarrusel(-1)">❮</button>
+
+    <div class="car" id="car">
+      <div class="on"><img src="./img/WhatsApp Image 2026-12-07 at 15.10.07.jpeg"></div>
+      <div><img src="./img/WhatsApp Image 2026-12-07 at 15.10.08 (1).jpeg"></div>
+      <div><img src="./img/DSC_0060 R.jpg"></div>
+      <div><img src="./img/WhatsApp Image 2026-12-07 at 15.10.08 (2).jpeg"></div>
+      <div><img src="./img/WhatsApp Image 2026-12-07 at 15.10.08.jpeg"></div>
+      <div><img src="./img/DSC_0087 R.jpg"></div>
+      <div><img src="./img/WhatsApp Image 2026-12-07 at 15.12.01.jpeg"></div>
+      <div><img src="./img/WhatsApp Image 2026-12-07 at 15.12.01 (4).jpeg"></div>
+      <div><img src="./img/WhatsApp Image 2026-12-07 at 15.12.01 (3).jpeg"></div>
+      <div><img src="./img/DSC_0066 R.jpg"></div>
+      <div><img src="./img/WhatsApp Image 2026-12-07 at 15.12.01 (1).jpeg"></div>
+      <div><img src="./img/WhatsApp Image 2026-12-07 at 15.12.01 (2).jpeg"></div>
+      <div><img src="./img/DSC_0068 R.jpg"></div>
+    </div>
+
+    <button class="car-btn next" onclick="moverCarrusel(1)">❯</button>
+  </div>
+
+  <div class="car-dots" id="carDots"></div>
+</section>
+
+
+
+<footer> ¡Vení, no faltes! </footer>
+
+<dialog id="dlg">
+  <h2>Ideas semiformal 👗</h2>
+  
+</dialog>
+
+
+<script>
+(function() {
+
+  // MODAL
+  var d = document.getElementById('dlg');
+  var ej = document.getElementById('ej');
+  var cx = document.getElementById('cx');
+
+  if (d && ej) {
+    ej.onclick = function() { d.showModal(); };
+  }
+
+  if (d && cx) {
+    cx.onclick = function() { d.close(); };
+  }
+
+  if (d) {
+    d.addEventListener('click', function(e) {
+      if (e.target === d) d.close();
+    });
+  }
+
+  // CARRUSEL
+  var car = document.getElementById('car');
+  var puntos = document.getElementById('carDots');
+
+  if (car) {
+    var fotos = car.querySelectorAll(':scope > div');
+    var indice = 0;
+    var intervalo;
+
+    function mostrar(n) {
+      fotos[indice].classList.remove('on');
+
+      if (puntos) {
+        puntos.children[indice].classList.remove('on');
+      }
+
+      indice = (n + fotos.length) % fotos.length;
+
+      fotos[indice].classList.add('on');
+
+      if (puntos) {
+        puntos.children[indice].classList.add('on');
+      }
+    }
+
+    if (fotos.length > 0) {
+
+      // Crear indicadores
+      if (puntos) {
+        puntos.innerHTML = '';
+
+        fotos.forEach(function(foto, i) {
+          var punto = document.createElement('span');
+
+          if (i === 0) punto.classList.add('on');
+
+          punto.onclick = function() {
+            mostrar(i);
+            reiniciar();
+          };
+
+          puntos.appendChild(punto);
+        });
+      }
+
+      // Navegación
+      window.moverCarrusel = function(direccion) {
+        mostrar(indice + direccion);
+        reiniciar();
+      };
+
+      // Avance automático
+      function iniciar() {
+        intervalo = setInterval(function() {
+          mostrar(indice + 1);
+        }, 4000);
+      }
+
+      function reiniciar() {
+        clearInterval(intervalo);
+        iniciar();
+      }
+
+      iniciar();
+    }
+  }
+
+  // CONTADOR
+  var el = document.getElementById('cd');
+
+  if (el) {
+    var t = new Date(new Date().getFullYear(), 0, 30, 20, 0, 0);
+
+    if (t < new Date()) {
+      t.setFullYear(t.getFullYear() + 1);
+    }
+
+    function tick() {
+      var n = Math.max(0, t - new Date());
+      var q = Math.floor(n / 1000);
+
+      var v = [
+        [Math.floor(q / 86400), 'días'],
+        [Math.floor(q % 86400 / 3600), 'horas'],
+        [Math.floor(q % 3600 / 60), 'min']
+      ];
+
+      el.innerHTML = v.map(function(x) {
+        return '<div><b>' + x[0] + '</b><span>' + x[1] + '</span></div>';
+      }).join('');
+    }
+
+    tick();
+    setInterval(tick, 30000);
+  }
+
+})();
+</script>
+
+</body>
+</html>
